@@ -2,54 +2,28 @@
   <title id="title">疯狂科学家任务肖像</title>
   <desc id="desc">戴眼镜的年轻科学家举着绿色试管，身处未来实验室</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#182d48"/><stop offset="1" stop-color="#09111f"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b3552"/><stop offset="1" stop-color="#09111f"/></linearGradient>
     <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#263b58"/><stop offset="1" stop-color="#111827"/></linearGradient>
-    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#caff67"/><stop offset="1" stop-color="#35dc86"/></linearGradient>
-    <radialGradient id="bottle"><stop stop-color="#b5b9ff"/><stop offset="1" stop-color="#563dc3"/></radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d2ff72"/><stop offset="1" stop-color="#35dc86"/></linearGradient>
   </defs>
   <rect width="600" height="600" rx="28" fill="url(#bg)"/>
   <g opacity=".22" stroke="#65e3ef" stroke-width="3"><path d="M20 110h560M20 210h560M20 310h560M20 410h560M20 510h560"/><path d="M110 20v560M210 20v560M310 20v560M410 20v560M510 20v560"/></g>
-  <g fill="#6ddff1" opacity=".9"><rect x="36" y="55" width="135" height="92" rx="8" fill="#132f43" stroke="#62e7f0"/><path d="M52 78h68m-68 18h98m-98 18h55" stroke="#71efda"/><rect x="432" y="46" width="132" height="108" rx="8" fill="#132f43" stroke="#62e7f0"/><circle cx="498" cy="100" r="32" fill="none"/><path d="M498 68v64M466 100h64"/><rect x="38" y="432" width="145" height="118" rx="8" fill="#132f43" stroke="#62e7f0"/><rect x="418" y="424" width="145" height="126" rx="8" fill="#132f43" stroke="#62e7f0"/></g>
-  <g opacity=".8">
-    <path d="M62 182h58l18 82H44z" fill="#8ec5ce" stroke="#142b3c" stroke-width="8"/><path d="M52 238h78l-10 50H62z" fill="#ef4e74"/>
-    <path d="M474 188h54l18 78h-86z" fill="#9ed0c9" stroke="#142b3c" stroke-width="8"/><path d="M468 238h70l-9 44h-52z" fill="#62d9c5"/>
-  </g>
-  <!-- shoulders and coat -->
+  <g fill="#132f43" stroke="#62e7f0" stroke-width="5"><rect x="36" y="55" width="135" height="92" rx="8"/><rect x="432" y="46" width="132" height="108" rx="8"/><rect x="38" y="432" width="145" height="118" rx="8"/><rect x="418" y="424" width="145" height="126" rx="8"/></g>
+  <g fill="none" stroke="#71efda" stroke-width="5"><path d="M52 78h68m-68 18h98m-98 18h55"/><circle cx="498" cy="100" r="32"/><path d="M498 68v64M466 100h64"/></g>
+  <g opacity=".8"><path d="M62 182h58l18 82H44z" fill="#8ec5ce" stroke="#142b3c" stroke-width="8"/><path d="M52 238h78l-10 50H62z" fill="#ef4e74"/><path d="M474 188h54l18 78h-86z" fill="#9ed0c9" stroke="#142b3c" stroke-width="8"/><path d="M468 238h70l-9 44h-52z" fill="#62d9c5"/></g>
   <path d="M140 600c12-122 54-179 150-184 97 5 145 62 157 184z" fill="url(#coat)" stroke="#080d18" stroke-width="10"/>
-  <path d="M290 417l-54 183h108l-54-183z" fill="#111827" stroke="#080d18" stroke-width="8"/>
-  <path d="M226 442l64 158 64-158-31-25h-66z" fill="#2e3e5a"/>
-  <path d="M290 435v165" stroke="#55c6ef" stroke-width="5"/>
-  <!-- neck -->
+  <path d="M290 417l-54 183h108l-54-183z" fill="#111827" stroke="#080d18" stroke-width="8"/><path d="M226 442l64 158 64-158-31-25h-66z" fill="#2e3e5a"/><path d="M290 435v165" stroke="#55c6ef" stroke-width="5"/>
   <path d="M260 375v55c0 38 60 38 60 0v-55z" fill="#d99b78" stroke="#3a2630" stroke-width="7"/>
-  <!-- face -->
   <path d="M204 257c0-89 35-143 86-143 54 0 89 54 89 143 0 96-38 145-88 145-49 0-87-49-87-145z" fill="#efb58f" stroke="#3a2630" stroke-width="9"/>
-  <!-- hair -->
   <path d="M203 277c-26-45-15-125 26-167 38-39 112-42 151 1 34 38 37 115 10 172l-28-55-18-58-32 35-35-44-38 47-36-3z" fill="#3b2b34" stroke="#241923" stroke-width="9"/>
   <path d="M231 132c24-41 75-55 117-35M226 176c-16-13-31-10-43 6M366 179c20-18 37-17 51 3" fill="none" stroke="#604a55" stroke-width="9" stroke-linecap="round"/>
-  <!-- ears -->
   <path d="M203 302c-27-11-39 18-27 47 11 26 34 28 49 5M378 302c27-11 39 18 27 47-11 26-34 28-49 5" fill="#eab18f" stroke="#3a2630" stroke-width="8"/>
-  <!-- glasses -->
   <g fill="#cbe4ef" fill-opacity=".18" stroke="#1c2635" stroke-width="9"><rect x="219" y="260" width="78" height="60" rx="22"/><rect x="303" y="260" width="78" height="60" rx="22"/></g>
-  <path d="M297 280h7M211 280l-25-11M381 280l24-10" fill="none" stroke="#1c2635" stroke-width="8"/>
-  <circle cx="258" cy="289" r="7" fill="#17202d"/><circle cx="342" cy="289" r="7" fill="#17202d"/><circle cx="260" cy="287" r="2" fill="#fff"/><circle cx="344" cy="287" r="2" fill="#fff"/>
-  <!-- nose and smile -->
-  <path d="M300 285l-12 51 24 5" fill="none" stroke="#b86f5f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M252 363c27 31 75 31 97-2-22 8-73 8-97 2z" fill="#fff" stroke="#6c3d43" stroke-width="7"/>
-  <path d="M246 348c22-10 87-10 108 1" fill="none" stroke="#d58e76" stroke-width="4"/>
-  <!-- raised arm and flask -->
-  <path d="M171 527c-42-22-63-57-53-93l28-96c7-23 31-34 50-24l8 5-32 113 62 46z" fill="#263b58" stroke="#080d18" stroke-width="10"/>
-  <path d="M144 334l35-23 19 29-35 23z" fill="#d8d2be" stroke="#080d18" stroke-width="8"/>
-  <path d="M106 155l52 27-27 67-52-27z" fill="#edf4d8" stroke="#283a47" stroke-width="9"/>
-  <path d="M80 221l52 27-18 35c-24 45-2 98 43 122 46 25 106 7 131-40l18-33-52-27z" fill="url(#glass)" stroke="#293d45" stroke-width="11"/>
-  <path d="M92 231l52 27-17 42c-15 36 4 76 42 94" fill="none" stroke="#efffb2" stroke-width="15" opacity=".72"/>
-  <g fill="#efffc1"><circle cx="145" cx="" cy="335" r="9"/><circle cx="190" cy="375" r="7"/><circle cx="226" cy="336" r="5"/></g>
-  <!-- other hand -->
-  <path d="M432 541c13-43 27-77 49-98l38 22c-15 25-28 70-23 113l-64 22z" fill="#263b58" stroke="#080d18" stroke-width="10"/>
-  <path d="M457 470c9-31 29-55 48-54 18 1 19 26 11 48l-23 58-36-52z" fill="#efb58f" stroke="#3a2630" stroke-width="8"/>
-  <path d="M459 449c26-13 54 0 64 24l21-3c15-2 25 11 18 25l-18 34-32-8-14-55z" fill="#efb58f" stroke="#3a2630" stroke-width="8"/>
-  <!-- badge -->
+  <path d="M297 280h7M211 280l-25-11M381 280l24-10" fill="none" stroke="#1c2635" stroke-width="8"/><circle cx="258" cy="289" r="7" fill="#17202d"/><circle cx="342" cy="289" r="7" fill="#17202d"/><circle cx="260" cy="287" r="2" fill="#fff"/><circle cx="344" cy="287" r="2" fill="#fff"/>
+  <path d="M300 285l-12 51 24 5" fill="none" stroke="#b86f5f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M252 363c27 31 75 31 97-2-22 8-73 8-97 2z" fill="#fff" stroke="#6c3d43" stroke-width="7"/><path d="M246 348c22-10 87-10 108 1" fill="none" stroke="#d58e76" stroke-width="4"/>
+  <path d="M171 527c-42-22-63-57-53-93l28-96c7-23 31-34 50-24l8 5-32 113 62 46z" fill="#263b58" stroke="#080d18" stroke-width="10"/><path d="M144 334l35-23 19 29-35 23z" fill="#d8d2be" stroke="#080d18" stroke-width="8"/><path d="M106 155l52 27-27 67-52-27z" fill="#edf4d8" stroke="#283a47" stroke-width="9"/><path d="M80 221l52 27-18 35c-24 45-2 98 43 122 46 25 106 7 131-40l18-33-52-27z" fill="url(#glass)" stroke="#293d45" stroke-width="11"/><path d="M92 231l52 27-17 42c-15 36 4 76 42 94" fill="none" stroke="#efffb2" stroke-width="15" opacity=".72"/>
+  <g fill="#efffc1"><circle cx="145" cy="335" r="9"/><circle cx="190" cy="375" r="7"/><circle cx="226" cy="336" r="5"/></g>
+  <path d="M432 541c13-43 27-77 49-98l38 22c-15 25-28 70-23 113l-64 22z" fill="#263b58" stroke="#080d18" stroke-width="10"/><path d="M457 470c9-31 29-55 48-54 18 1 19 26 11 48l-23 58-36-52z" fill="#efb58f" stroke="#3a2630" stroke-width="8"/><path d="M459 449c26-13 54 0 64 24l21-3c15-2 25 11 18 25l-18 34-32-8-14-55z" fill="#efb58f" stroke="#3a2630" stroke-width="8"/>
   <g transform="translate(194 468)"><rect width="64" height="82" rx="8" fill="#d8edf2" stroke="#192638" stroke-width="7"/><circle cx="32" cy="24" r="13" fill="#7299aa"/><path d="M18 53h28M22 63h20" stroke="#6a7d8a" stroke-width="5"/></g>
-  <!-- glowing details -->
-  <g fill="#62eff1"><circle cx="178" cy="487" r="7"/><circle cx="431" cy="504" r="7"/><circle cx="320" cy="493" r="5"/></g>
-  <g fill="#ffb74d" opacity=".9"><circle cx="78" cy="97" r="8"/><circle cx="520" cy="168" r="6"/><circle cx="470" cy="76" r="5"/></g>
+  <g fill="#62eff1"><circle cx="178" cy="487" r="7"/><circle cx="431" cy="504" r="7"/><circle cx="320" cy="493" r="5"/></g><g fill="#ffb74d" opacity=".9"><circle cx="78" cy="97" r="8"/><circle cx="520" cy="168" r="6"/><circle cx="470" cy="76" r="5"/></g>
 </svg>
