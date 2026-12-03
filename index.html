@@ -3,9 +3,154 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>hrbzhq 的网站</title>
+    <meta name="theme-color" content="#f6f7fb">
+    <meta name="description" content="hrbzhq 的个人项目集，汇集 AI 工具、实验项目与应用作品。">
+    <title>hrbzhq 的网站 · 项目集</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #172033;
+        --muted: #64708a;
+        --line: #e5e9f2;
+        --surface: rgba(255, 255, 255, .86);
+        --blue: #4263eb;
+        --purple: #7657e8;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse at 12% 0%, rgba(108, 139, 255, .15), transparent 35rem),
+          radial-gradient(ellipse at 95% 22%, rgba(196, 146, 255, .13), transparent 30rem),
+          #f6f7fb;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+        line-height: 1.65;
+      }
+      a { color: inherit; }
+      .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+      .topbar { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+      .brand { display: inline-flex; gap: 11px; align-items: center; text-decoration: none; font-weight: 750; letter-spacing: -.03em; }
+      .brand-mark { display: grid; width: 36px; height: 36px; place-items: center; color: white; border-radius: 12px; background: linear-gradient(135deg, var(--blue), var(--purple)); }
+      .top-link { color: var(--muted); text-decoration: none; font-size: .94rem; }
+      .top-link:hover, .project-link:hover { color: var(--blue); }
+      .hero { position: relative; overflow: hidden; margin: 22px 0 58px; padding: clamp(36px, 7vw, 76px); border: 1px solid rgba(255,255,255,.9); border-radius: 30px; background: linear-gradient(120deg, rgba(255,255,255,.94), rgba(247,248,255,.83)); box-shadow: 0 24px 70px rgba(39, 54, 100, .09); }
+      .hero::after { position: absolute; right: -85px; bottom: -180px; width: 420px; height: 420px; border: 1px solid rgba(92,112,235,.13); border-radius: 50%; box-shadow: 0 0 0 38px rgba(92,112,235,.035), 0 0 0 78px rgba(92,112,235,.025); content: ""; pointer-events: none; }
+      .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; color: #4658bf; border: 1px solid #e1e6ff; border-radius: 999px; background: #f3f5ff; font-size: .84rem; font-weight: 650; }
+      .eyebrow::before { width: 7px; height: 7px; border-radius: 50%; background: #6a75f2; content: ""; }
+      h1 { max-width: 700px; margin: 20px 0 12px; font-size: clamp(2.4rem, 7vw, 4.5rem); line-height: 1.13; letter-spacing: -.055em; }
+      .gradient-text { color: var(--blue); background: linear-gradient(100deg, #4263eb, #9562d9); background-clip: text; -webkit-text-fill-color: transparent; }
+      .intro { max-width: 600px; margin: 0; color: var(--muted); font-size: clamp(1rem, 2vw, 1.16rem); }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+      .button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 9px; padding: 10px 17px; border: 1px solid var(--line); border-radius: 12px; background: white; text-decoration: none; font-size: .94rem; font-weight: 650; transition: transform .18s ease, box-shadow .18s ease; }
+      .button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(39,54,100,.1); }
+      .button.primary { color: white; border-color: transparent; background: linear-gradient(110deg, #4263eb, #6d63e8); }
+      section { margin: 0 0 54px; }
+      .section-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+      .section-heading h2 { margin: 0; font-size: clamp(1.45rem, 3vw, 1.9rem); letter-spacing: -.035em; }
+      .section-heading p { margin: 0; color: var(--muted); font-size: .94rem; }
+      .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+      .card { display: flex; min-height: 205px; flex-direction: column; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: 0 8px 24px rgba(39,54,100,.035); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+      .card:hover { transform: translateY(-4px); border-color: #cbd4ff; box-shadow: 0 16px 32px rgba(39,54,100,.09); }
+      .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 13px; background: #eef1ff; font-size: 1.2rem; }
+      .arrow { color: #8a94aa; font-size: 1.1rem; text-decoration: none; }
+      .card h3 { margin: 17px 0 6px; font-size: 1.08rem; letter-spacing: -.02em; }
+      .card p { margin: 0 0 17px; color: var(--muted); font-size: .91rem; }
+      .card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
+      .tag { padding: 4px 9px; color: #596584; border-radius: 999px; background: #f0f2f8; font-size: .76rem; }
+      .project-link { color: #5263ce; font-size: .85rem; font-weight: 650; text-decoration: none; }
+      .more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.75); }
+      .more p { margin: 0; color: var(--muted); }
+      footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 22px 0 32px; color: var(--muted); border-top: 1px solid var(--line); font-size: .88rem; }
+      footer a { text-decoration: none; }
+      @media (max-width: 800px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 540px) { .wrap { width: min(100% - 28px, 1080px); } .hero { margin-top: 10px; margin-bottom: 42px; padding: 30px 23px; border-radius: 23px; } .grid { grid-template-columns: 1fr; gap: 12px; } .card { min-height: 185px; } .topbar { padding: 16px 0; } }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+    </style>
   </head>
   <body>
-    <h1>网站已部署成功！</h1>
+    <header class="wrap topbar">
+      <a class="brand" href="#home" aria-label="hrbzhq 首页"><span class="brand-mark">H</span><span>hrbzhq</span></a>
+      <a class="top-link" href="https://github.com/hrbzhq">GitHub 主页 ↗</a>
+    </header>
+
+    <main class="wrap" id="home">
+      <section class="hero" aria-labelledby="page-title">
+        <span class="eyebrow">个人项目集 · 持续探索中</span>
+        <h1 id="page-title">你好，我是 <span class="gradient-text">hrbzhq</span></h1>
+        <p class="intro">欢迎来到我的项目主页。这里收集了我在 AI、开发工具和数字产品方向的项目与实验。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">浏览项目 <span aria-hidden="true">↓</span></a>
+          <a class="button" href="https://github.com/hrbzhq">访问 GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <div><h2 id="projects-title">精选项目</h2><p>从 GitHub 仓库中挑选的代表作品</p></div>
+          <p>更多项目可在 GitHub 主页查看</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="card-top"><span class="icon" aria-hidden="true">🧠</span><a class="arrow" href="https://github.com/hrbzhq/pharma-ai-monitor" aria-label="查看 pharma-ai-monitor 仓库">↗</a></div>
+            <h3>Pharma AI Monitor</h3><p>医药行业 AI 人才需求监控与分析，追踪全球制药公司的 AI 项目需求。</p>
+            <div class="card-foot"><span class="tag">AI · 医药</span><a class="project-link" href="https://github.com/hrbzhq/pharma-ai-monitor">查看仓库 ↗</a></div>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="icon" aria-hidden="true">🤖</span><a class="arrow" href="https://github.com/hrbzhq/local-mcp-agent" aria-label="查看 local-mcp-agent 仓库">↗</a></div>
+            <h3>Local MCP Agent</h3><p>支持 MCP 协议的本地多模型 AI 网关。</p>
+            <div class="card-foot"><span class="tag">AI · MCP</span><a class="project-link" href="https://github.com/hrbzhq/local-mcp-agent">查看仓库 ↗</a></div>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="icon" aria-hidden="true">📊</span><a class="arrow" href="https://github.com/hrbzhq/c-_gpu__capacity_analyzer" aria-label="查看 GPU capacity analyzer 仓库">↗</a></div>
+            <h3>GPU Capacity Analyzer</h3><p>C++ 与 GPU 容量分析器项目。</p>
+            <div class="card-foot"><span class="tag">C++ · GPU</span><a class="project-link" href="https://github.com/hrbzhq/c-_gpu__capacity_analyzer">查看仓库 ↗</a></div>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="icon" aria-hidden="true">🧪</span><a class="arrow" href="https://github.com/hrbzhq/deepconf-behavior" aria-label="查看 deepconf-behavior 仓库">↗</a></div>
+            <h3>DeepConf-Behavior</h3><p>研究置信度感知推理与行为轨迹分析的统一框架。</p>
+            <div class="card-foot"><span class="tag">研究 · AI</span><a class="project-link" href="https://github.com/hrbzhq/deepconf-behavior">查看仓库 ↗</a></div>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="icon" aria-hidden="true">💼</span><a class="arrow" href="https://github.com/hrbzhq/beginnings-freelancing-marketplace" aria-label="查看 beginnings freelancing marketplace 仓库">↗</a></div>
+            <h3>Freelancing Marketplace</h3><p>AI 驱动的自由职业平台，结合自动评估与报告功能。</p>
+            <div class="card-foot"><span class="tag">Next.js · AI</span><a class="project-link" href="https://github.com/hrbzhq/beginnings-freelancing-marketplace">查看仓库 ↗</a></div>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="icon" aria-hidden="true">🌱</span><a class="arrow" href="https://github.com/hrbzhq/beginlive" aria-label="查看 beginlive 仓库">↗</a></div>
+            <h3>Begin Live</h3><p>一个关于开始新生活的项目。</p>
+            <div class="card-foot"><span class="tag">应用 · 实验</span><a class="project-link" href="https://github.com/hrbzhq/beginlive">查看仓库 ↗</a></div>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="icon" aria-hidden="true">🌍</span><a class="arrow" href="https://github.com/hrbzhq/worldmodel01" aria-label="查看 worldmodel01 仓库">↗</a></div>
+            <h3>World Model</h3><p>围绕世界模型的探索与实验。</p>
+            <div class="card-foot"><span class="tag">TypeScript · 实验</span><a class="project-link" href="https://github.com/hrbzhq/worldmodel01">查看仓库 ↗</a></div>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="icon" aria-hidden="true">🛠️</span><a class="arrow" href="https://github.com/hrbzhq/tclude" aria-label="查看 tclude 仓库">↗</a></div>
+            <h3>Tclude</h3><p>基于 TypeScript 的项目与产品开发实验。</p>
+            <div class="card-foot"><span class="tag">TypeScript</span><a class="project-link" href="https://github.com/hrbzhq/tclude">查看仓库 ↗</a></div>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="icon" aria-hidden="true">✨</span><a class="arrow" href="https://github.com/hrbzhq/aistudiotclude" aria-label="查看 aistudiotclude 仓库">↗</a></div>
+            <h3>AI Studio Tclude</h3><p>基于 AI Studio 的应用与原型探索。</p>
+            <div class="card-foot"><span class="tag">AI Studio</span><a class="project-link" href="https://github.com/hrbzhq/aistudiotclude">查看仓库 ↗</a></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="more" aria-label="更多项目">
+        <p><strong>想看更多？</strong> GitHub 上还有更多代码、原型与持续更新中的项目。</p>
+        <a class="button" href="https://github.com/hrbzhq?tab=repositories">浏览全部仓库 ↗</a>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <span>© <span id="year">2026</span> hrbzhq · 网站已部署成功！</span>
+      <a href="https://github.com/hrbzhq">用好奇心持续构建 ↗</a>
+    </footer>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
   </body>
 </html>
