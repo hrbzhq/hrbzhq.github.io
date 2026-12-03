@@ -3,154 +3,112 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6f7fb">
-    <meta name="description" content="hrbzhq 的个人项目集，汇集 AI 工具、实验项目与应用作品。">
-    <title>hrbzhq 的网站 · 项目集</title>
+    <meta name="theme-color" content="#fff8ed">
+    <meta name="description" content="hrbzhq 的卡通风格项目集：AI、开发工具与数字产品。">
+    <title>hrbzhq 的奇妙项目岛</title>
     <style>
-      :root {
-        color-scheme: light;
-        --ink: #172033;
-        --muted: #64708a;
-        --line: #e5e9f2;
-        --surface: rgba(255, 255, 255, .86);
-        --blue: #4263eb;
-        --purple: #7657e8;
-      }
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        margin: 0;
-        color: var(--ink);
-        background:
-          radial-gradient(ellipse at 12% 0%, rgba(108, 139, 255, .15), transparent 35rem),
-          radial-gradient(ellipse at 95% 22%, rgba(196, 146, 255, .13), transparent 30rem),
-          #f6f7fb;
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
-        line-height: 1.65;
-      }
-      a { color: inherit; }
-      .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
-      .topbar { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
-      .brand { display: inline-flex; gap: 11px; align-items: center; text-decoration: none; font-weight: 750; letter-spacing: -.03em; }
-      .brand-mark { display: grid; width: 36px; height: 36px; place-items: center; color: white; border-radius: 12px; background: linear-gradient(135deg, var(--blue), var(--purple)); }
-      .top-link { color: var(--muted); text-decoration: none; font-size: .94rem; }
-      .top-link:hover, .project-link:hover { color: var(--blue); }
-      .hero { position: relative; overflow: hidden; margin: 22px 0 58px; padding: clamp(36px, 7vw, 76px); border: 1px solid rgba(255,255,255,.9); border-radius: 30px; background: linear-gradient(120deg, rgba(255,255,255,.94), rgba(247,248,255,.83)); box-shadow: 0 24px 70px rgba(39, 54, 100, .09); }
-      .hero::after { position: absolute; right: -85px; bottom: -180px; width: 420px; height: 420px; border: 1px solid rgba(92,112,235,.13); border-radius: 50%; box-shadow: 0 0 0 38px rgba(92,112,235,.035), 0 0 0 78px rgba(92,112,235,.025); content: ""; pointer-events: none; }
-      .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; color: #4658bf; border: 1px solid #e1e6ff; border-radius: 999px; background: #f3f5ff; font-size: .84rem; font-weight: 650; }
-      .eyebrow::before { width: 7px; height: 7px; border-radius: 50%; background: #6a75f2; content: ""; }
-      h1 { max-width: 700px; margin: 20px 0 12px; font-size: clamp(2.4rem, 7vw, 4.5rem); line-height: 1.13; letter-spacing: -.055em; }
-      .gradient-text { color: var(--blue); background: linear-gradient(100deg, #4263eb, #9562d9); background-clip: text; -webkit-text-fill-color: transparent; }
-      .intro { max-width: 600px; margin: 0; color: var(--muted); font-size: clamp(1rem, 2vw, 1.16rem); }
-      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-      .button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 9px; padding: 10px 17px; border: 1px solid var(--line); border-radius: 12px; background: white; text-decoration: none; font-size: .94rem; font-weight: 650; transition: transform .18s ease, box-shadow .18s ease; }
-      .button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(39,54,100,.1); }
-      .button.primary { color: white; border-color: transparent; background: linear-gradient(110deg, #4263eb, #6d63e8); }
-      section { margin: 0 0 54px; }
-      .section-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
-      .section-heading h2 { margin: 0; font-size: clamp(1.45rem, 3vw, 1.9rem); letter-spacing: -.035em; }
-      .section-heading p { margin: 0; color: var(--muted); font-size: .94rem; }
-      .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-      .card { display: flex; min-height: 205px; flex-direction: column; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: 0 8px 24px rgba(39,54,100,.035); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
-      .card:hover { transform: translateY(-4px); border-color: #cbd4ff; box-shadow: 0 16px 32px rgba(39,54,100,.09); }
-      .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-      .icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 13px; background: #eef1ff; font-size: 1.2rem; }
-      .arrow { color: #8a94aa; font-size: 1.1rem; text-decoration: none; }
-      .card h3 { margin: 17px 0 6px; font-size: 1.08rem; letter-spacing: -.02em; }
-      .card p { margin: 0 0 17px; color: var(--muted); font-size: .91rem; }
-      .card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
-      .tag { padding: 4px 9px; color: #596584; border-radius: 999px; background: #f0f2f8; font-size: .76rem; }
-      .project-link { color: #5263ce; font-size: .85rem; font-weight: 650; text-decoration: none; }
-      .more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.75); }
-      .more p { margin: 0; color: var(--muted); }
-      footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 22px 0 32px; color: var(--muted); border-top: 1px solid var(--line); font-size: .88rem; }
-      footer a { text-decoration: none; }
-      @media (max-width: 800px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-      @media (max-width: 540px) { .wrap { width: min(100% - 28px, 1080px); } .hero { margin-top: 10px; margin-bottom: 42px; padding: 30px 23px; border-radius: 23px; } .grid { grid-template-columns: 1fr; gap: 12px; } .card { min-height: 185px; } .topbar { padding: 16px 0; } }
-      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+      :root { color-scheme: light; --ink:#28304a; --muted:#737b91; --pink:#ff8fa3; --blue:#73c9ed; --yellow:#ffd66e; --purple:#b19aff; --green:#9ad9ac; --paper:#fffdf8; }
+      * { box-sizing:border-box; }
+      html { scroll-behavior:smooth; }
+      body { margin:0; color:var(--ink); background:#fff8ed; font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif; line-height:1.6; }
+      a { color:inherit; }
+      .wrap { width:min(1100px,calc(100% - 36px)); margin:auto; }
+      .topbar { height:76px; display:flex; align-items:center; justify-content:space-between; }
+      .brand { display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:850; }
+      .brand-bubble { display:grid; width:38px; height:38px; place-items:center; border:2px solid var(--ink); border-radius:14px; background:var(--yellow); box-shadow:3px 3px 0 var(--ink); transform:rotate(-5deg); }
+      .top-link { padding:9px 14px; border:2px solid var(--ink); border-radius:999px; background:white; box-shadow:3px 3px 0 var(--ink); font-size:.9rem; font-weight:700; text-decoration:none; transition:transform .2s; }
+      .top-link:hover { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink); }
+      .hero { position:relative; min-height:420px; display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:10px; overflow:hidden; padding:36px clamp(24px,6vw,68px); border:2px solid var(--ink); border-radius:34px; background:#fff0d6; box-shadow:7px 8px 0 var(--ink); }
+      .hero-copy { position:relative; z-index:2; }
+      .eyebrow { display:inline-flex; align-items:center; gap:7px; padding:6px 12px; border:2px solid var(--ink); border-radius:999px; background:white; font-size:.83rem; font-weight:750; transform:rotate(-2deg); }
+      .eyebrow span { color:#ff9b35; }
+      h1 { margin:18px 0 12px; font-size:clamp(2.4rem,6vw,4.7rem); line-height:1.08; letter-spacing:-.06em; }
+      .name { color:#7864df; text-shadow:2px 3px 0 white; }
+      .intro { max-width:440px; margin:0; color:#626a80; font-size:1.05rem; }
+      .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:25px; }
+      .button { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:10px 16px; border:2px solid var(--ink); border-radius:14px; background:white; box-shadow:4px 4px 0 var(--ink); font-weight:750; text-decoration:none; transition:transform .18s,box-shadow .18s; }
+      .button:hover { transform:translate(3px,3px); box-shadow:1px 1px 0 var(--ink); }
+      .button.primary { background:var(--yellow); }
+      .art { position:relative; min-height:315px; display:grid; place-items:center; }
+      .art svg { width:min(100%,440px); overflow:visible; }
+      .float { animation:float 3s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+      .float.delay { animation-delay:-1.4s; }
+      .bob { animation:bob 2.4s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+      .sparkle { animation:twinkle 1.8s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:center; }
+      @keyframes float { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-10px) rotate(2deg)} }
+      @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+      @keyframes twinkle { from{transform:scale(.7) rotate(-12deg);opacity:.55} to{transform:scale(1.15) rotate(12deg);opacity:1} }
+      .section { margin:55px 0; }
+      .section-head { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:12px; margin-bottom:22px; }
+      .section-head h2 { margin:0; font-size:clamp(1.65rem,4vw,2.25rem); letter-spacing:-.04em; }
+      .section-head p { margin:0; color:var(--muted); }
+      .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+      .card { position:relative; display:flex; min-height:310px; flex-direction:column; overflow:hidden; padding:16px; border:2px solid var(--ink); border-radius:23px; background:var(--paper); box-shadow:5px 5px 0 var(--ink); transition:transform .2s,box-shadow .2s; }
+      .card:hover { transform:translateY(-5px) rotate(-.5deg); box-shadow:7px 10px 0 var(--ink); }
+      .scene { height:145px; display:grid; place-items:center; overflow:hidden; border:2px solid var(--ink); border-radius:16px; background:var(--scene,#e9f7ff); }
+      .scene svg { width:100%; height:100%; }
+      .card:nth-child(3n+2) .scene { background:#f2ecff; }
+      .card:nth-child(3n) .scene { background:#e9f8e9; }
+      .card h3 { margin:15px 0 4px; font-size:1.08rem; line-height:1.3; }
+      .card p { margin:0 0 14px; color:var(--muted); font-size:.89rem; }
+      .card-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; }
+      .tag { padding:4px 9px; border:1.5px solid #dfe1e8; border-radius:999px; background:#f6f5f1; color:#60677d; font-size:.75rem; font-weight:700; }
+      .project-link { color:#5f50c9; font-size:.85rem; font-weight:800; text-decoration:none; }
+      .project-link:hover { text-decoration:underline; }
+      .more { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding:22px; border:2px dashed #b6a8ef; border-radius:22px; background:#f3efff; }
+      .more p { margin:0; }
+      footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; padding:22px 0 30px; color:var(--muted); font-size:.88rem; }
+      footer a { text-decoration:none; }
+      @media(max-width:800px) { .hero { grid-template-columns:1fr  .8fr; padding:30px; } .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+      @media(max-width:600px) { .wrap { width:calc(100% - 26px); } .topbar { height:65px; } .hero { grid-template-columns:1fr; gap:0; padding:27px 22px 12px; border-radius:27px; } .art { min-height:230px; } .art svg { max-height:255px; } .grid { grid-template-columns:1fr; gap:14px; } .card { min-height:290px; } .scene { height:155px; } .section { margin:43px 0; } }
+      @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
     </style>
   </head>
   <body>
     <header class="wrap topbar">
-      <a class="brand" href="#home" aria-label="hrbzhq 首页"><span class="brand-mark">H</span><span>hrbzhq</span></a>
+      <a class="brand" href="#home"><span class="brand-bubble">H</span><span>hrbzhq 的小宇宙</span></a>
       <a class="top-link" href="https://github.com/hrbzhq">GitHub 主页 ↗</a>
     </header>
-
     <main class="wrap" id="home">
-      <section class="hero" aria-labelledby="page-title">
-        <span class="eyebrow">个人项目集 · 持续探索中</span>
-        <h1 id="page-title">你好，我是 <span class="gradient-text">hrbzhq</span></h1>
-        <p class="intro">欢迎来到我的项目主页。这里收集了我在 AI、开发工具和数字产品方向的项目与实验。</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#projects">浏览项目 <span aria-hidden="true">↓</span></a>
-          <a class="button" href="https://github.com/hrbzhq">访问 GitHub <span aria-hidden="true">↗</span></a>
+      <section class="hero" aria-labelledby="title">
+        <div class="hero-copy">
+          <span class="eyebrow"><span>✦</span> 欢迎来到我的项目岛</span>
+          <h1 id="title">你好！我是<br><span class="name">hrbzhq</span></h1>
+          <p class="intro">把好奇心变成小小的创造力！这里住着我的 AI 实验、开发工具和数字产品，一起出发探险吧。</p>
+          <div class="actions"><a class="button primary" href="#projects">🗺️ 开始探险</a><a class="button" href="https://github.com/hrbzhq">🐙 GitHub</a></div>
+        </div>
+        <div class="art" aria-label="卡通人物与项目岛屿的动画插画" role="img">
+          <svg viewBox="0 0 440 330" xmlns="http://www.w3.org/2000/svg">
+            <path d="M52 247c30-38 61-52 97-47 27-48 83-61 121-25 34-12 77 5 97 38 27 3 48 19 58 42H52z" fill="#9ad9ac" stroke="#28304a" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M46 255h382c-15 30-45 47-91 47H111c-32 0-53-16-65-47z" fill="#73c9ed" stroke="#28304a" stroke-width="4"/>
+            <path d="M70 274c20 10 38 10 56 0m47 14c18-10 34-10 51 0m75-13c17 10 33 10 49 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+            <g class="float"><path d="M303 74h88a17 17 0 0 1 17 17v50a17 17 0 0 1-17 17h-38l-23 20v-20h-27a17 17 0 0 1-17-17V91a17 17 0 0 1 17-17z" fill="#fff" stroke="#28304a" stroke-width="4"/><circle cx="324" cy="116" r="5" fill="#7864df"/><circle cx="351" cy="116" r="5" fill="#7864df"/><circle cx="378" cy="116" r="5" fill="#7864df"/><path d="M331 137q20 13 40 0" fill="none" stroke="#28304a" stroke-width="4" stroke-linecap="round"/></g>
+            <g class="float delay"><path d="M84 92l9 18 20 3-15 14 4 20-18-10-18 10 4-20-15-14 20-3z" fill="#ffd66e" stroke="#28304a" stroke-width="3"/></g>
+            <g class="bob"><path d="M177 157c-5-26 7-45 31-48 24 3 36 22 31 48l-8 43h-46z" fill="#b19aff" stroke="#28304a" stroke-width="4"/><circle cx="208" cy="128" r="26" fill="#ffd4b8" stroke="#28304a" stroke-width="4"/><path d="M184 126q4-30 30-27 18 3 21 22-13-3-21-14-11 13-30 19z" fill="#463f65" stroke="#28304a" stroke-width="3"/><circle cx="199" cy="131" r="2.8" fill="#28304a"/><circle cx="217" cy="131" r="2.8" fill="#28304a"/><path d="M201 141q7 6 14 0" fill="none" stroke="#28304a" stroke-width="2.5" stroke-linecap="round"/><path d="M181 171l-21 22m68-20 17 19" stroke="#ffd4b8" stroke-width="10" stroke-linecap="round"/><rect x="186" y="157" width="45" height="34" rx="8" fill="#fff" stroke="#28304a" stroke-width="3"/><path d="M198 174h20m-16-7h12" stroke="#73c9ed" stroke-width="4" stroke-linecap="round"/></g>
+            <path class="sparkle" d="M126 184l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#ff8fa3" stroke="#28304a" stroke-width="2"/>
+            <path class="sparkle" d="M270 60l4 8 9 2-7 6 2 9-8-4-8 4 2-9-7-6 9-2z" fill="#ffd66e" stroke="#28304a" stroke-width="2"/>
+            <circle cx="91" cy="227" r="7" fill="#fff"/><circle cx="351" cy="211" r="6" fill="#fff"/>
+          </svg>
         </div>
       </section>
 
-      <section id="projects" aria-labelledby="projects-title">
-        <div class="section-heading">
-          <div><h2 id="projects-title">精选项目</h2><p>从 GitHub 仓库中挑选的代表作品</p></div>
-          <p>更多项目可在 GitHub 主页查看</p>
-        </div>
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <div class="section-head"><div><h2 id="projects-title">🎨 项目小伙伴</h2><p>每个项目都有自己的小故事，点开卡片去 GitHub 看看！</p></div></div>
         <div class="grid">
-          <article class="card">
-            <div class="card-top"><span class="icon" aria-hidden="true">🧠</span><a class="arrow" href="https://github.com/hrbzhq/pharma-ai-monitor" aria-label="查看 pharma-ai-monitor 仓库">↗</a></div>
-            <h3>Pharma AI Monitor</h3><p>医药行业 AI 人才需求监控与分析，追踪全球制药公司的 AI 项目需求。</p>
-            <div class="card-foot"><span class="tag">AI · 医药</span><a class="project-link" href="https://github.com/hrbzhq/pharma-ai-monitor">查看仓库 ↗</a></div>
-          </article>
-          <article class="card">
-            <div class="card-top"><span class="icon" aria-hidden="true">🤖</span><a class="arrow" href="https://github.com/hrbzhq/local-mcp-agent" aria-label="查看 local-mcp-agent 仓库">↗</a></div>
-            <h3>Local MCP Agent</h3><p>支持 MCP 协议的本地多模型 AI 网关。</p>
-            <div class="card-foot"><span class="tag">AI · MCP</span><a class="project-link" href="https://github.com/hrbzhq/local-mcp-agent">查看仓库 ↗</a></div>
-          </article>
-          <article class="card">
-            <div class="card-top"><span class="icon" aria-hidden="true">📊</span><a class="arrow" href="https://github.com/hrbzhq/c-_gpu__capacity_analyzer" aria-label="查看 GPU capacity analyzer 仓库">↗</a></div>
-            <h3>GPU Capacity Analyzer</h3><p>C++ 与 GPU 容量分析器项目。</p>
-            <div class="card-foot"><span class="tag">C++ · GPU</span><a class="project-link" href="https://github.com/hrbzhq/c-_gpu__capacity_analyzer">查看仓库 ↗</a></div>
-          </article>
-          <article class="card">
-            <div class="card-top"><span class="icon" aria-hidden="true">🧪</span><a class="arrow" href="https://github.com/hrbzhq/deepconf-behavior" aria-label="查看 deepconf-behavior 仓库">↗</a></div>
-            <h3>DeepConf-Behavior</h3><p>研究置信度感知推理与行为轨迹分析的统一框架。</p>
-            <div class="card-foot"><span class="tag">研究 · AI</span><a class="project-link" href="https://github.com/hrbzhq/deepconf-behavior">查看仓库 ↗</a></div>
-          </article>
-          <article class="card">
-            <div class="card-top"><span class="icon" aria-hidden="true">💼</span><a class="arrow" href="https://github.com/hrbzhq/beginnings-freelancing-marketplace" aria-label="查看 beginnings freelancing marketplace 仓库">↗</a></div>
-            <h3>Freelancing Marketplace</h3><p>AI 驱动的自由职业平台，结合自动评估与报告功能。</p>
-            <div class="card-foot"><span class="tag">Next.js · AI</span><a class="project-link" href="https://github.com/hrbzhq/beginnings-freelancing-marketplace">查看仓库 ↗</a></div>
-          </article>
-          <article class="card">
-            <div class="card-top"><span class="icon" aria-hidden="true">🌱</span><a class="arrow" href="https://github.com/hrbzhq/beginlive" aria-label="查看 beginlive 仓库">↗</a></div>
-            <h3>Begin Live</h3><p>一个关于开始新生活的项目。</p>
-            <div class="card-foot"><span class="tag">应用 · 实验</span><a class="project-link" href="https://github.com/hrbzhq/beginlive">查看仓库 ↗</a></div>
-          </article>
-          <article class="card">
-            <div class="card-top"><span class="icon" aria-hidden="true">🌍</span><a class="arrow" href="https://github.com/hrbzhq/worldmodel01" aria-label="查看 worldmodel01 仓库">↗</a></div>
-            <h3>World Model</h3><p>围绕世界模型的探索与实验。</p>
-            <div class="card-foot"><span class="tag">TypeScript · 实验</span><a class="project-link" href="https://github.com/hrbzhq/worldmodel01">查看仓库 ↗</a></div>
-          </article>
-          <article class="card">
-            <div class="card-top"><span class="icon" aria-hidden="true">🛠️</span><a class="arrow" href="https://github.com/hrbzhq/tclude" aria-label="查看 tclude 仓库">↗</a></div>
-            <h3>Tclude</h3><p>基于 TypeScript 的项目与产品开发实验。</p>
-            <div class="card-foot"><span class="tag">TypeScript</span><a class="project-link" href="https://github.com/hrbzhq/tclude">查看仓库 ↗</a></div>
-          </article>
-          <article class="card">
-            <div class="card-top"><span class="icon" aria-hidden="true">✨</span><a class="arrow" href="https://github.com/hrbzhq/aistudiotclude" aria-label="查看 aistudiotclude 仓库">↗</a></div>
-            <h3>AI Studio Tclude</h3><p>基于 AI Studio 的应用与原型探索。</p>
-            <div class="card-foot"><span class="tag">AI Studio</span><a class="project-link" href="https://github.com/hrbzhq/aistudiotclude">查看仓库 ↗</a></div>
-          </article>
+          <article class="card"><div class="scene"><svg viewBox="0 0 300 145" xmlns="http://www.w3.org/2000/svg"><path d="M0 113q65-22 130 0t170 0v32H0z" fill="#c9edcf"/><g class="bob"><rect x="107" y="40" width="86" height="67" rx="19" fill="#fff" stroke="#28304a" stroke-width="4"/><path d="M127 40v-9a23 23 0 0 1 46 0v9" fill="none" stroke="#28304a" stroke-width="5"/><path d="M150 56l-13 22h12l-3 15 18-25h-13l5-12z" fill="#ffca50" stroke="#28304a" stroke-width="2"/><circle cx="94" cy="74" r="14" fill="#ff8fa3" stroke="#28304a" stroke-width="3"/><path d="M89 75q5-7 10 0" fill="none" stroke="#28304a" stroke-width="2"/></g><path d="M61 44l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#ffd66e" stroke="#28304a" stroke-width="2"/></svg></div><h3>Pharma AI Monitor</h3><p>医药 AI 需求小侦探，追踪全球制药行业的 AI 项目需求。</p><div class="card-foot"><span class="tag">AI · 医药</span><a class="project-link" href="https://github.com/hrbzhq/pharma-ai-monitor">去看看 ↗</a></div></article>
+          <article class="card"><div class="scene"><svg viewBox="0 0 300 145" xmlns="http://www.w3.org/2000/svg"><path d="M0 116q70-18 140 0t160 0v29H0z" fill="#ddd2ff"/><g class="float"><rect x="100" y="37" width="100" height="69" rx="16" fill="#b9efff" stroke="#28304a" stroke-width="4"/><circle cx="130" cy="68" r="6" fill="#28304a"/><circle cx="170" cy="68" r="6" fill="#28304a"/><path d="M135 85q15 13 30 0" fill="none" stroke="#28304a" stroke-width="4" stroke-linecap="round"/><path d="M150 37V25m-8 0h16" stroke="#28304a" stroke-width="4" stroke-linecap="round"/><path d="M88 64l-12-10m136 10 12-10" stroke="#28304a" stroke-width="5" stroke-linecap="round"/></g><path d="M58 90q13-19 26 0-13 19-26 0z" fill="#fff" stroke="#28304a" stroke-width="3"/><circle cx="71" cy="90" r="5" fill="#73c9ed"/></svg></div><h3>Local MCP Agent</h3><p>把多个本地 AI 模型连起来的友善小助手，支持 MCP 协议。</p><div class="card-foot"><span class="tag">AI · MCP</span><a class="project-link" href="https://github.com/hrbzhq/local-mcp-agent">去看看 ↗</a></div></article>
+          <article class="card"><div class="scene"><svg viewBox="0 0 300 145" xmlns="http://www.w3.org/2000/svg"><path d="M0 112q80-23 150 0t150 0v33H0z" fill="#d5edff"/><g class="bob"><rect x="74" y="47" width="152" height="54" rx="17" fill="#fff" stroke="#28304a" stroke-width="4"/><path d="M93 83l26-24 23 18 28-29 34 35" fill="none" stroke="#7864df" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="119" cy="59" r="5" fill="#ff8fa3"/><circle cx="170" cy="48" r="5" fill="#ffd66e"/><path d="M105 111v7m90-7v7" stroke="#28304a" stroke-width="4" stroke-linecap="round"/></g><path d="M55 48l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#ffd66e" stroke="#28304a" stroke-width="2"/></svg></div><h3>GPU Capacity Analyzer</h3><p>C++ 与 GPU 容量分析器，用图表探索计算资源。</p><div class="card-foot"><span class="tag">C++ · GPU</span><a class="project-link" href="https://github.com/hrbzhq/c-_gpu__capacity_analyzer">去看看 ↗</a></div></article>
+          <article class="card"><div class="scene"><svg viewBox="0 0 300 145" xmlns="http://www.w3.org/2000/svg"><path d="M0 112q60-18 120 0t180 0v33H0z" fill="#f5d9ec"/><g class="float"><path d="M150 31l11 22 24 4-17 17 4 24-22-12-22 12 4-24-17-17 24-4z" fill="#b19aff" stroke="#28304a" stroke-width="4"/><circle cx="143" cy="66" r="3" fill="#28304a"/><circle cx="158" cy="66" r="3" fill="#28304a"/><path d="M144 76q7 6 14 0" fill="none" stroke="#28304a" stroke-width="2.5" stroke-linecap="round"/><path d="M75 41h30v30H75z" rx="6" fill="#fff" stroke="#28304a" stroke-width="3"/><path d="M81 63l7-9 5 5 6-8" fill="none" stroke="#ff8fa3" stroke-width="3"/></g><circle cx="220" cy="49" r="6" fill="#ffd66e"/><circle cx="74" cy="96" r="5" fill="#73c9ed"/></svg></div><h3>DeepConf-Behavior</h3><p>探索置信度感知推理与行为轨迹分析的研究框架。</p><div class="card-foot"><span class="tag">研究 · AI</span><a class="project-link" href="https://github.com/hrbzhq/deepconf-behavior">去看看 ↗</a></div></article>
+          <article class="card"><div class="scene"><svg viewBox="0 0 300 145" xmlns="http://www.w3.org/2000/svg"><path d="M0 112q70-20 140 0t160 0v33H0z" fill="#ffdfc8"/><g class="bob"><rect x="74" y="41" width="152" height="65" rx="17" fill="#fff" stroke="#28304a" stroke-width="4"/><circle cx="109" cy="70" r="13" fill="#ffd66e" stroke="#28304a" stroke-width="3"/><path d="M101 70h16m-8-8v16" stroke="#28304a" stroke-width="2.5"/><path d="M140 62h60m-60 17h44m-44 17h51" stroke="#b6b9c9" stroke-width="5" stroke-linecap="round"/><path d="M88 107v8m124-8v8" stroke="#28304a" stroke-width="4"/></g><path d="M233 37l4 9 10 2-7 7 2 10-9-5-9 5 2-10-7-7 10-2z" fill="#ff8fa3" stroke="#28304a" stroke-width="2"/></svg></div><h3>Freelancing Marketplace</h3><p>AI 驱动的自由职业平台，让创意与合适的项目相遇。</p><div class="card-foot"><span class="tag">Next.js · AI</span><a class="project-link" href="https://github.com/hrbzhq/beginnings-freelancing-marketplace">去看看 ↗</a></div></article>
+          <article class="card"><div class="scene"><svg viewBox="0 0 300 145" xmlns="http://www.w3.org/2000/svg"><path d="M0 112q60-20 130 0t170 0v33H0z" fill="#d8f1d7"/><g class="float"><path d="M151 99V58" stroke="#28304a" stroke-width="5" stroke-linecap="round"/><path d="M150 73q-38 0-36-30 31-4 36 30zm2 10q36-1 35-30-29-2-35 30z" fill="#9ad9ac" stroke="#28304a" stroke-width="3"/><path d="M122 99h61" stroke="#28304a" stroke-width="4" stroke-linecap="round"/><circle cx="148" cy="112" r="18" fill="#ffb49a" stroke="#28304a" stroke-width="3"/><circle cx="142" cy="111" r="2.5" fill="#28304a"/><circle cx="154" cy="111" r="2.5" fill="#28304a"/><path d="M143 118q6 5 11 0" fill="none" stroke="#28304a" stroke-width="2"/></g><path d="M77 42l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#ffd66e" stroke="#28304a" stroke-width="2"/></svg></div><h3>Begin Live</h3><p>一个关于开始新生活、迈出新一步的项目。</p><div class="card-foot"><span class="tag">应用 · 实验</span><a class="project-link" href="https://github.com/hrbzhq/beginlive">去看看 ↗</a></div></article>
+          <article class="card"><div class="scene"><svg viewBox="0 0 300 145" xmlns="http://www.w3.org/2000/svg"><path d="M0 113q70-18 140 0t160 0v32H0z" fill="#cdeafa"/><g class="bob"><circle cx="150" cy="72" r="38" fill="#73c9ed" stroke="#28304a" stroke-width="4"/><path d="M124 53q26 17 52 0m-53 36q27-16 54 0m-27-55q-17 18-17 38t17 38m0-76q17 18 17 38t-17 38" fill="none" stroke="#fff" stroke-width="3"/><circle cx="139" cy="69" r="3" fill="#28304a"/><circle cx="161" cy="69" r="3" fill="#28304a"/><path d="M141 80q9 7 18 0" fill="none" stroke="#28304a" stroke-width="2.5" stroke-linecap="round"/></g><path d="M68 47l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#ffd66e" stroke="#28304a" stroke-width="2"/></svg></div><h3>World Model</h3><p>围绕世界模型的实验与探索，持续搭建新想法。</p><div class="card-foot"><span class="tag">TypeScript · 实验</span><a class="project-link" href="https://github.com/hrbzhq/worldmodel01">去看看 ↗</a></div></article>
+          <article class="card"><div class="scene"><svg viewBox="0 0 300 145" xmlns="http://www.w3.org/2000/svg"><path d="M0 113q70-18 140 0t160 0v32H0z" fill="#e9defb"/><g class="float"><path d="M150 32l12 16 20-2-9 18 9 18-20-2-12 16-12-16-20 2 9-18-9-18 20 2z" fill="#ffd66e" stroke="#28304a" stroke-width="4"/><circle cx="143" cy="63" r="3" fill="#28304a"/><circle cx="157" cy="63" r="3" fill="#28304a"/><path d="M144 72q6 5 12 0" fill="none" stroke="#28304a" stroke-width="2" stroke-linecap="round"/><path d="M92 52h24v39H92z" fill="#fff" stroke="#28304a" stroke-width="3"/><path d="M98 62h12m-12 8h12m-12 8h8" stroke="#b19aff" stroke-width="3" stroke-linecap="round"/></g></svg></div><h3>Tclude</h3><p>基于 TypeScript 的创意开发与产品实验。</p><div class="card-foot"><span class="tag">TypeScript</span><a class="project-link" href="https://github.com/hrbzhq/tclude">去看看 ↗</a></div></article>
+          <article class="card"><div class="scene"><svg viewBox="0 0 300 145" xmlns="http://www.w3.org/2000/svg"><path d="M0 112q70-19 140 0t160 0v33H0z" fill="#f8e6ba"/><g class="bob"><rect x="91" y="37" width="118" height="73" rx="15" fill="#fff" stroke="#28304a" stroke-width="4"/><rect x="103" y="48" width="94" height="50" rx="8" fill="#e9f4ff" stroke="#28304a" stroke-width="3"/><path d="M128 79l13-14 11 10 17-18" fill="none" stroke="#7864df" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M138 111v8m25-8v8m-38 0h50" stroke="#28304a" stroke-width="4" stroke-linecap="round"/></g><path d="M68 43l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#ff8fa3" stroke="#28304a" stroke-width="2"/></svg></div><h3>AI Studio Tclude</h3><p>使用 AI Studio 探索应用创意与互动原型。</p><div class="card-foot"><span class="tag">AI Studio</span><a class="project-link" href="https://github.com/hrbzhq/aistudiotclude">去看看 ↗</a></div></article>
         </div>
       </section>
-
-      <section class="more" aria-label="更多项目">
-        <p><strong>想看更多？</strong> GitHub 上还有更多代码、原型与持续更新中的项目。</p>
-        <a class="button" href="https://github.com/hrbzhq?tab=repositories">浏览全部仓库 ↗</a>
-      </section>
+      <section class="more"><p><strong>还有更多小伙伴在 GitHub 等你发现！</strong><br>去仓库列表继续探索项目岛吧。</p><a class="button primary" href="https://github.com/hrbzhq?tab=repositories">🧭 探索全部项目 ↗</a></section>
     </main>
-
-    <footer class="wrap">
-      <span>© <span id="year">2026</span> hrbzhq · 网站已部署成功！</span>
-      <a href="https://github.com/hrbzhq">用好奇心持续构建 ↗</a>
-    </footer>
+    <footer class="wrap"><span>© <span id="year">2026</span> hrbzhq · 愿每个好奇心都长成一个项目 ✨</span><a href="https://github.com/hrbzhq">GitHub ↗</a></footer>
     <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
   </body>
 </html>
