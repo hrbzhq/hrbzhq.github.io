@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="tea.mr 卡通头像">
+  <rect width="100" height="100" rx="18" fill="#13243a"/>
+  <path d="M9 85q9-42 41-42t41 42v10H9z" fill="#7bc8ed" stroke="#26304a" stroke-width="4"/>
+  <path d="M26 48q-7-27 4-36Q40 3 55 5q21 2 24 26l-3 29-48 5z" fill="#34334e" stroke="#26304a" stroke-width="4"/>
+  <circle cx="51" cy="39" r="25" fill="#ffd2ad" stroke="#26304a" stroke-width="3"/>
+  <path d="M27 33Q31 8 54 11q17 1 25 19-16-2-26-16-10 14-26 19z" fill="#34334e"/>
+  <path d="M38 37h10m8 0h10" stroke="#26304a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="43" cy="38" r="2.5" fill="#26304a"/><circle cx="61" cy="38" r="2.5" fill="#26304a"/>
+  <path d="M45 49q7 7 14 0" fill="none" stroke="#26304a" stroke-width="3" stroke-linecap="round"/>
+  <rect x="34" y="61" width="35" height="25" rx="5" fill="#fff" stroke="#26304a" stroke-width="3"/>
+  <path d="M41 69h21m-17 7h14" stroke="#63c9ed" stroke-width="3" stroke-linecap="round"/>
+  <path d="M15 68l5 8 9 1-7 6 2 9-9-5-8 5 2-9-7-6 9-1z" fill="#ff8cbb" stroke="#26304a" stroke-width="2"/>
+</svg>
